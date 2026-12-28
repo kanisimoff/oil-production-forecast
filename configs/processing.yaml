@@ -1,1 +1,6 @@
-processing: {}
+processing:
+  start: "2019-01"
+  validation: "2020-01"
+  test: "2020-07"
+  end: "2020-09"
+  windows: [3, 6]

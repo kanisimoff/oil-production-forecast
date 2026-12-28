@@ -1,1 +1,11 @@
-model: {}
+model:
+  loss_function: MAE
+  custom_metric: [RMSE]
+  random_seed: 42
+  thread_count: 4
+  depth: 5
+  iterations: 100
+  learning_rate: 0.1
+  allow_writing_files: false
+  verbose: false
+  use_best_model: false

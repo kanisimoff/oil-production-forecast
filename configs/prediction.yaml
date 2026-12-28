@@ -1,1 +1,3 @@
-prediction: {}
+prediction:
+  floor: 0
+  history: 12
