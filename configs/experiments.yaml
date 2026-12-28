@@ -11,3 +11,5 @@ experiments:
   coverage:
     bins: [-1, 0, 100, 1000, 10000, .inf]
     top_fields: 10
+  eda:
+    plot_start: "2017-01"
