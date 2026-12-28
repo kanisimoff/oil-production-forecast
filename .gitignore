@@ -29,5 +29,8 @@ outputs/
 .storage/
 node_modules/
 
-# Local project plan
+# Local project plan and course materials
 /plan.md
+/hw1.md
+/hw1_porposal.md
+/hw_mlops.md
