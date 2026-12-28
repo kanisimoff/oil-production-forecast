@@ -1,0 +1,6 @@
+[core]
+    remote = data
+['remote "data"']
+    url = ../.storage/data
+['remote "models"']
+    url = ../.storage/models

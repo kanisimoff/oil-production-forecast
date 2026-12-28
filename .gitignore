@@ -14,7 +14,7 @@ htmlcov/
 .ipynb_checkpoints/
 .idea/
 .vscode/
-*.sqlite*
+*.sqlite
 *.db
 *.zip
 *.csv

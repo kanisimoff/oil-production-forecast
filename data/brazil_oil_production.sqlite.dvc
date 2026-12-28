@@ -1,0 +1,5 @@
+outs:
+- md5: f49c2923267c9d8d873bba654bcca32d
+  size: 62623744
+  hash: md5
+  path: brazil_oil_production.sqlite
