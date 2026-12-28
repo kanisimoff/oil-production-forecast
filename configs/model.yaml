@@ -3,7 +3,7 @@ model:
   custom_metric: [RMSE]
   random_seed: 42
   thread_count: 4
-  depth: 4
+  depth: 5
   iterations: 250
   learning_rate: 0.1
   allow_writing_files: false
