@@ -23,9 +23,9 @@ def parse(raw, month, history):
         ]
     ] = "outside history"
     for name in VOLUMES[1:]:
-        reason.loc[raw[name].ne("") & frame[name].reindex(raw.index).isna()] = (
-            f"invalid {name}"
-        )
+        reason.loc[
+            reason.eq("") & raw[name].ne("") & frame[name].reindex(raw.index).isna()
+        ] = f"invalid {name}"
     for name in ("field", "well"):
         reason.loc[raw[name].str.strip().eq("")] = f"missing {name}"
     reason.loc[~raw.environment.isin(["", "Sea", "Land"])] = "invalid environment"

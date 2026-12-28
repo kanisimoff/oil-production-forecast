@@ -15,3 +15,4 @@ def test_invalid_rows():
     good, rejected = parse(raw, pd.Timestamp("2020-12"), 12)
     assert good.well.tolist() == ["001"]
     assert len(rejected) == 3
+    assert rejected.reason.eq("invalid month or oil").all()
