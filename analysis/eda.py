@@ -16,7 +16,7 @@ def main(database):
             "SELECT Year, Month, Field, Well, [Oil (m³)] AS oil FROM production",
             connection,
         )
-    data["date"] = pd.to_datetime(dict(year=data.Year, month=data.Month, day=1))
+    data["date"] = pd.to_datetime({"year": data.Year, "month": data.Month, "day": 1})
     print(len(data), data.date.min(), data.date.max(), data.oil.isna().sum())
     print(data.groupby("Year").Well.nunique().tail(3))
     print(
