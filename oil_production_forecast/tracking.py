@@ -24,4 +24,5 @@ def record(cfg, valid, curves, model):
         model.save_model(str(MODEL))
         dvc("add", str(MODEL))
         dvc("push", str(MODEL), "-r", "models")
+        mlflow.log_artifacts("plots", artifact_path="plots")
         mlflow.log_artifact(f"{MODEL}.dvc")

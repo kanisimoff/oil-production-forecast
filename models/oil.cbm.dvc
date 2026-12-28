@@ -1,0 +1,5 @@
+outs:
+- md5: 1d897e8fde2156a1c75ddb59877a1545
+  size: 95040
+  hash: md5
+  path: oil.cbm

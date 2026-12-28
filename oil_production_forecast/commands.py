@@ -3,6 +3,7 @@ import fire
 from .features import columns
 from .inference import infer as forecast
 from .model import fit
+from .plots import draw
 from .report import summarize
 from .tracking import record
 from .training import config, dataset, validate
@@ -13,6 +14,7 @@ def train(*overrides):
     frame = dataset(cfg)
     valid, curves = validate(frame, cfg, cfg.processing.variant)
     summarize(valid, "validation")
+    draw(valid, curves)
     names = columns(cfg.processing.windows, cfg.processing.variant)
     final = fit(frame[frame.forecast_month <= cfg.processing.end], names, cfg.model)
     record(cfg, valid, curves, final)
