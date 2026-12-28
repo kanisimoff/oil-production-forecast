@@ -21,7 +21,7 @@ def main(database):
     print(data.groupby("Year").Well.nunique().tail(3))
     print(
         data.oil.map(type).value_counts(),
-        data.loc[data.oil.map(type) == str, "oil"].head(),
+        data.loc[data.oil.map(lambda value: isinstance(value, str)), "oil"].head(),
     )
     data["oil"] = pd.to_numeric(data.oil, errors="coerce")
     history = data[data.Year >= 2019].dropna().copy()
