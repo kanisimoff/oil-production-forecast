@@ -1,4 +1,5 @@
 import hashlib
+import json
 import subprocess
 import tempfile
 import urllib.request
@@ -50,10 +51,13 @@ def restore(path, remote):
         if not matches(path):
             raise ValueError(f"Version mismatch: {path}")
         return path
-    try:
-        dvc("pull", str(path), "-r", remote)
-    except subprocess.CalledProcessError:
-        if path != DATABASE:
-            raise
-        download_data()
+    if path == DATABASE:
+        status = subprocess.check_output(
+            ["dvc", "status", "--cloud", "--json", "-r", remote, str(path)],
+            text=True,
+        )
+        if json.loads(status).get(path.as_posix()) == "missing":
+            download_data()
+            return path
+    dvc("pull", str(path), "-r", remote)
     return path
