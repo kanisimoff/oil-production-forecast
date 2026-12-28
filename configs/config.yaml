@@ -1,0 +1,6 @@
+defaults:
+  - processing
+  - model
+  - prediction
+  - logging
+  - _self_
