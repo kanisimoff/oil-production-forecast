@@ -19,11 +19,12 @@ repos:
       - id: large
         name: Large files
         language: system
-        entry: check-added-large-files --maxkb=2048
+        entry: check-added-large-files
+        args: ["--maxkb=2048"]
       - id: ruff
         name: Ruff
         language: system
-        entry: ruff check --fix
+        entry: ruff check
         types: [python]
       - id: format
         name: Ruff format
@@ -33,6 +34,7 @@ repos:
       - id: prettier
         name: Prettier
         language: node
-        entry: prettier --write --ignore-unknown
+        entry: prettier
+        args: ["--write", "--ignore-unknown"]
         additional_dependencies: [prettier@3.5.3]
         types: [text]
