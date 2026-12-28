@@ -37,3 +37,7 @@ def columns(windows, variant):
     if variant == "full":
         names.extend(VOLUMES[1:])
     return names
+
+
+def baseline(frame):
+    return frame.oil_m3 / frame.days * frame.next_days
