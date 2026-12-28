@@ -7,7 +7,6 @@ from .data import clean, read_database
 from .features import baseline, columns, features
 from .model import fit, predict
 from .storage import DATABASE, restore
-from .targets import targets
 
 
 def config(*overrides):
@@ -21,8 +20,8 @@ def dataset(cfg):
     settings = cfg.processing
     raw = read_database(restore(DATABASE, "data"), settings.start)
     history = clean(raw)
-    pairs = targets(history[history.month >= settings.start]).dropna(subset=["actual"])
-    return features(pairs, list(settings.windows))
+    frame = features(history[history.month >= settings.start], list(settings.windows))
+    return frame.dropna(subset=["actual"])
 
 
 def scores(frame):

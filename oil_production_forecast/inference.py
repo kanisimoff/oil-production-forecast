@@ -7,7 +7,6 @@ from .data import COLUMNS, KEY, VOLUMES, normalize
 from .features import features
 from .model import predict
 from .storage import MODEL, restore
-from .targets import targets
 
 
 def parse(raw, month, history):
@@ -41,7 +40,7 @@ def infer(cfg, source, month, output="forecast.csv", errors="rejected.csv"):
     raw = pd.read_csv(Path(source), dtype=str, keep_default_na=False)
     history, rejected = parse(raw, cutoff, cfg.prediction.history)
     rejected.to_csv(errors, index=False)
-    frame = features(targets(history), list(cfg.processing.windows))
+    frame = features(history, list(cfg.processing.windows))
     latest = frame[frame.month == cutoff]
     result = latest[["field", "well", "forecast_month"]].copy()
     result["forecast_month"] = result.forecast_month.dt.strftime("%Y-%m")

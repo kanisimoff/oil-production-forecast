@@ -1,11 +1,13 @@
 import pandas as pd
 
 from .data import KEY, VOLUMES
+from .targets import targets
 
 CATEGORIES = ["field", "basin", "environment"]
 
 
-def features(frame, windows):
+def features(history, windows):
+    frame = targets(history)
     result = frame.copy()
     result["days"] = frame.month.dt.days_in_month
     result["next_days"] = frame.forecast_month.dt.days_in_month
