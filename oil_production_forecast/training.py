@@ -41,6 +41,7 @@ def scores(frame):
 def evaluate(frame, cfg, variant, start, end):
     names = columns(cfg.processing.windows, variant)
     parts = []
+    curves = {}
     for month in pd.date_range(start, end, freq="MS"):
         train = frame[frame.forecast_month < month]
         valid = frame[frame.forecast_month == month].copy()
@@ -48,7 +49,8 @@ def evaluate(frame, cfg, variant, start, end):
         valid["baseline"] = baseline(valid)
         valid["model"] = predict(model, valid, cfg.prediction)
         parts.append(valid)
-    return pd.concat(parts), model.get_evals_result()
+        curves[month.strftime("%Y-%m")] = model.get_evals_result()
+    return pd.concat(parts), curves
 
 
 def validate(frame, cfg, variant):

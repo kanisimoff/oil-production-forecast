@@ -1,3 +1,4 @@
+from oil_production_forecast.tracking import record
 from oil_production_forecast.training import config, dataset, scores, validate
 
 
@@ -9,7 +10,8 @@ def main():
     cfg.model.learning_rate = settings.learning_rate
     frame = dataset(cfg)
     for variant in settings.variants:
-        valid, _ = validate(frame, cfg, variant)
+        valid, curves = validate(frame, cfg, variant)
+        record(cfg, valid, curves, stage="compare", variant=variant)
         print(variant, scores(valid), flush=True)
 
 

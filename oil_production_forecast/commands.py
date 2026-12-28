@@ -14,7 +14,7 @@ def train(*overrides):
     frame = dataset(cfg)
     valid, curves = validate(frame, cfg, cfg.processing.variant)
     summarize(valid, "validation")
-    draw(valid, curves)
+    draw(valid, curves[max(curves)])
     names = columns(cfg.processing.windows, cfg.processing.variant)
     final = fit(frame[frame.forecast_month <= cfg.processing.end], names, cfg.model)
     record(cfg, valid, curves, final)

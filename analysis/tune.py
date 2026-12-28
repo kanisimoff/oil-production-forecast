@@ -1,5 +1,6 @@
 from itertools import product
 
+from oil_production_forecast.tracking import record
 from oil_production_forecast.training import config, dataset, scores, validate
 
 
@@ -11,7 +12,8 @@ def main():
         cfg.model.depth = depth
         cfg.model.learning_rate = rate
         cfg.model.iterations = iterations
-        valid, _ = validate(frame, cfg, cfg.processing.variant)
+        valid, curves = validate(frame, cfg, cfg.processing.variant)
+        record(cfg, valid, curves, stage="tune")
         metrics = scores(valid)
         print(
             depth,
