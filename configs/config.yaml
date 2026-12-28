@@ -3,4 +3,5 @@ defaults:
   - model
   - prediction
   - logging
+  - experiments
   - _self_

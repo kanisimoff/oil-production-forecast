@@ -1,3 +1,4 @@
 prediction:
   floor: 0
   history: 12
+  thread_count: ${model.thread_count}

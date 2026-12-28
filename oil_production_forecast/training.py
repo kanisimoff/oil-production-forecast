@@ -46,7 +46,7 @@ def evaluate(frame, cfg, variant, start, end):
         valid = frame[frame.forecast_month == month].copy()
         model = fit(train, names, cfg.model, valid)
         valid["baseline"] = baseline(valid)
-        valid["model"] = predict(model, valid, cfg.prediction.floor)
+        valid["model"] = predict(model, valid, cfg.prediction)
         parts.append(valid)
     return pd.concat(parts), model.get_evals_result()
 

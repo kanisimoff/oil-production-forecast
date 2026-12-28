@@ -1,0 +1,13 @@
+experiments:
+  comparison:
+    variants: [history, location, full]
+    depth: 5
+    iterations: 100
+    learning_rate: 0.1
+  grid:
+    depths: [4, 5, 7]
+    rates: [0.05, 0.1]
+    iterations: [100, 250]
+  coverage:
+    bins: [-1, 0, 100, 1000, 10000, .inf]
+    top_fields: 10

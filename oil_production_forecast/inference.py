@@ -47,6 +47,6 @@ def infer(cfg, source, month, output="forecast.csv", errors="rejected.csv"):
     model = CatBoostRegressor()
     model.load_model(str(restore(MODEL, "models")))
     result["predicted_oil_m3"] = (
-        predict(model, latest, cfg.prediction.floor) if len(latest) else []
+        predict(model, latest, cfg.prediction) if len(latest) else []
     )
     result.to_csv(output, index=False)

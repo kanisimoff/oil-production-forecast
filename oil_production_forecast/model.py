@@ -19,8 +19,11 @@ def fit(train, names, settings, valid=None):
     return model
 
 
-def predict(model, frame, floor):
+def predict(model, frame, settings):
     return np.maximum(
-        floor,
-        baseline(frame) + model.predict(frame[model.feature_names_], thread_count=4),
+        settings.floor,
+        baseline(frame)
+        + model.predict(
+            frame[model.feature_names_], thread_count=settings.thread_count
+        ),
     )
