@@ -28,3 +28,6 @@ catboost_info/
 outputs/
 .storage/
 node_modules/
+
+# Local project plan
+/plan.md
